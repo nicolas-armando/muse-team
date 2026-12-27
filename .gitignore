@@ -17,3 +17,10 @@ profiles.json
 groups.json
 Cookies/
 WebKit/
+/Windows/bin/
+/Windows/obj/
+/Windows/out/
+/Windows/.vs/
+*.pdb
+*.exe
+*.user

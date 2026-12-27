@@ -1,0 +1,17 @@
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<style>textarea{width:650px;height:100px}button{width:100px;height:30px}main{width:900px}article{white-space:pre-wrap;width:780px}</style>
+<nav><button aria-label="New side chat" onclick="history.pushState({},'','/thread/new');document.getElementById('turns').innerHTML=''">New</button></nav>
+<main><section aria-label="Chat messages" data-testid="message-list" id="turns"><article data-message-author-role="assistant">DO NOT SHARE</article></section>
+<form onsubmit="return false"><textarea placeholder="Message"></textarea><button type="button" aria-label="Send message" id="submit">Send</button></form></main>
+<script>
+let count=0;
+document.getElementById('submit').onclick = ()=>{
+  const turns=document.getElementById('turns');
+  const input=document.querySelector('textarea');
+  const add=(who,text)=>{let el=document.createElement('article');el.setAttribute('data-message-author-role',who);el.innerText=text;turns.appendChild(el)};
+  add('user',input.value);input.value='';
+  if(location.pathname==='/thread/new') history.replaceState({},'','/thread/fixture-id');
+  count++;
+  setTimeout(()=>add('assistant','Balasan simulasi dari Muse untuk giliran '+count+'. Ini hanya pengujian lokal di WebView2 tanpa akun sungguhan.'),500);
+};
+</script>
