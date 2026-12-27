@@ -1,0 +1,27 @@
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Windows/**', 'Sources/*.js', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and test installer
+        shell: pwsh
+        run: ./Windows/Build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: Windows/out/*Setup.exe
+          if-no-files-found: error
+          retention-days: 5
