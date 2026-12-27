@@ -2,9 +2,22 @@
 
 Kelola beberapa akun [Muse](https://muse.ai/) di satu jendela Mac. Pindah akun lewat avatar, lihat sisa kuota tiap profil, atau ajak beberapa Muse berdiskusi dalam satu grup. Muse Team dibuat dengan SwiftUI dan WebKit. Proyek ini independen dari Meta.
 
+[![Download Muse Team untuk macOS (.dmg)](docs/download-macos.svg)](https://github.com/nicolas-armando/muse-team/releases/download/v1.2.1/Muse-Team-1.2.1-macOS-universal.dmg)
+
+**macOS 14 Sonoma atau lebih baru** · Apple Silicon dan Intel · [Catatan rilis dan checksum](https://github.com/nicolas-armando/muse-team/releases/tag/v1.2.1)
+
+## Instal di Mac
+
+1. Klik **Download macOS** di atas, lalu buka file `.dmg` dari folder Unduhan.
+2. Seret **Muse Team** ke folder **Applications** di jendela yang muncul. Untuk memperbarui aplikasi, tutup Muse Team terlebih dahulu.
+3. Keluarkan volume **Muse Team** dari Finder, lalu buka **Applications → Muse Team**.
+4. Klik **Tambah akun pertama**, beri nama profil, lalu masuk ke Muse. Ulangi untuk akun lain.
+
+> **Saat pertama dibuka** — Aplikasi ini memakai tanda tangan lokal (ad hoc) dan belum dinotarisasi Apple. Jika macOS memblokirnya, pastikan unduhan berasal dari repo ini dan periksa [panduan keamanan Apple](https://support.apple.com/en-us/102445). Jika yakin dengan sumbernya, cari opsi **Open Anyway** di **System Settings → Privacy & Security** setelah mencoba membuka aplikasi. Jangan nonaktifkan Gatekeeper.
+
 ![Dashboard kuota Muse Team dengan empat profil contoh](docs/dashboard.png)
 
-## Mulai cepat
+## Build macOS dari source
 
 Gunakan macOS 14 atau lebih baru dan Xcode Command Line Tools. Unduh source dari **Code → Download ZIP**, ekstrak, lalu buka Terminal di folder hasil ekstraksi.
 
