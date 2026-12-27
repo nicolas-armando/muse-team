@@ -30,7 +30,7 @@ partial class Shell {
     }
     void MountSide(Browser web) {
         web.Width=1200; web.Height=800;
-        web.IsTabStop=false; web.Focusable=false;
+        KeyboardNavigation.SetIsTabStop(web,false); web.Focusable=false;
         Canvas.SetLeft(web,-1500); staging.Children.Add(web);
     }
     static TextBlock Text(string s,double size=14,bool bold=false) => new() {
